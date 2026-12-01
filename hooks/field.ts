@@ -698,7 +698,7 @@ const field = picture(p => {
 
   // A tight glow and a faint wide one; a strong wide one prints as round smudges.
   const bloom = vec4(halo.sample(p.uv, 1) + halo.sample(p.uv, 2) * 0.35)
-  const paper = vec3(mix(vec3(0.078, 0.102, 0.094), vec3(0.965, 0.969, 0.957), day))
+  const paper = vec3(mix(vec3(0.078, 0.102, 0.094), vec3(0.914, 0.925, 0.902), day))
   const leafBloom = vec3(mix(vec3(0.12, 0.42, 0.31), vec3(0.75, 0.9, 0.83), day))
   const warmBloom = vec3(mix(vec3(0.5, 0.22, 0.1), vec3(1, 0.82, 0.7), day))
 

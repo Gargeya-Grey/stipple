@@ -5,22 +5,40 @@ import { STILL_SVG } from './still'
 
 const SCENE = 'stipple'
 
-// House tokens. Dark mode is softened on purpose: a deep green-black ground and soft light text, about 13:1.
+// Both modes are softened on purpose. Light: a grey-green ground with no near-white surface, and a deep green
+// accent. Dark: a deep green-black ground and soft light text, about 13:1.
 const { theme, problems } = makeColors({
   label: 'Stipple',
   roles: { accent: '#1E5B49', danger: '#B4472F', success: '#0B7A55', warning: '#9A6B12', pro: '#56679C' },
   light: {
     gray: {
       anchors: {
-        'surface-0': '#F6F7F4',
-        'surface-1': '#FBFCFA',
-        'surface-2': '#FFFFFF',
-        'text-primary': '#14201C',
-        'text-secondary': '#33403B',
-        'text-muted': '#53615B',
+        'surface-0': '#E9ECE6',
+        'surface-1': '#EEF1EB',
+        'surface-2': '#F5F7F2',
+        'text-primary': '#121D19',
+        'text-secondary': '#2D3A35',
+        'text-muted': '#46544E',
       },
     },
-    git: { added: '#0B7A55', removed: '#B4472F' },
+    // makeColors sets a role's lightness itself, so darker accents and tints name their stops: 50 and 100 are
+    // tinted backgrounds, which must still show on the darker surfaces. The git colors are darkened to match.
+    roles: {
+      accent: { seed: '#0B6B4A', fillShade: 600, stops: { '50': '#CFE6DA', '100': '#B6DAC8', '250': '#6BA587', '600': '#08523A', '700': '#03422E' } },
+      danger: { seed: '#A63F29', stops: { '100': '#EBCFCB', '250': '#DB948A' } },
+      success: { seed: '#086B4A', stops: { '100': '#C1DBCE', '250': '#71BA99' } },
+      warning: { seed: '#835A0C', stops: { '100': '#E7D49E', '250': '#D59D0F', '200': '#E0AD36' } },
+      pro: { seed: '#4C5D93', stops: { '100': '#D1D5E4', '250': '#9EA6C8' } },
+    },
+    git: {
+      added: '#086B4A',
+      removed: '#A63F29',
+      modified: '#89731C',
+      merged: '#8060C3',
+      closed: '#E6342B',
+      conflicting: '#B15818',
+      draft: '#686868',
+    },
   },
   dark: {
     gray: {
