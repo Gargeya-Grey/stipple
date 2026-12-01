@@ -5,22 +5,40 @@ import { STILL_SVG } from './still'
 
 const SCENE = 'stipple'
 
-// House tokens. Dark mode is softened on purpose: a deep green-black ground and soft light text, about 13:1.
+// Both modes are softened on purpose. Light: a grey-green ground with no near-white surface, and a deep green
+// accent. Dark: a deep green-black ground and soft light text, about 13:1.
 const { theme, problems } = makeColors({
   label: 'Stipple',
   roles: { accent: '#1E5B49', danger: '#B4472F', success: '#0B7A55', warning: '#9A6B12', pro: '#56679C' },
   light: {
     gray: {
       anchors: {
-        'surface-0': '#F6F7F4',
-        'surface-1': '#FBFCFA',
-        'surface-2': '#FFFFFF',
-        'text-primary': '#14201C',
-        'text-secondary': '#33403B',
-        'text-muted': '#53615B',
+        'surface-0': '#E9ECE6',
+        'surface-1': '#EEF1EB',
+        'surface-2': '#F5F7F2',
+        'text-primary': '#121D19',
+        'text-secondary': '#2D3A35',
+        'text-muted': '#46544E',
       },
     },
-    git: { added: '#0B7A55', removed: '#B4472F' },
+    // makeColors sets a role's lightness itself, so the darker accent and warning name their stops. The other
+    // roles and the git colors are darkened to hold their contrast on the darker surfaces.
+    roles: {
+      accent: { seed: '#0B6B4A', fillShade: 600, stops: { '100': '#B6DAC8', '250': '#6BA587', '600': '#08523A', '700': '#03422E' } },
+      danger: '#A63F29',
+      success: '#086B4A',
+      warning: { seed: '#835A0C', stops: { '200': '#E0AD36' } },
+      pro: '#4C5D93',
+    },
+    git: {
+      added: '#086B4A',
+      removed: '#A63F29',
+      modified: '#89731C',
+      merged: '#8060C3',
+      closed: '#E6342B',
+      conflicting: '#B15818',
+      draft: '#686868',
+    },
   },
   dark: {
     gray: {
