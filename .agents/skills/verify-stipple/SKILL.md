@@ -9,7 +9,13 @@ Stipple is a theme mod for the Claude desktop app. A user sees three things: the
 
 ## Launch
 
-There is no server. Build once, so the generated files match their source:
+There is no server. The build rewrites `hooks/still.ts` and the generated block of `hooks/field.ts`, so look first:
+
+```
+git status --short hooks/
+```
+
+If either file has a change you did not make, stop and ask whose it is. Otherwise build once, so the generated files match their source:
 
 ```
 node tools/build.mjs
@@ -44,9 +50,12 @@ A new user-visible promise gets a test in `tests/theme.test.ts`.
 
 Save the output of both Drive commands. For anything a user sees, also save a screenshot of the still picture in light mode, in a scratch folder outside the repository:
 
+In PowerShell, with `$scratch` set to that folder (Edge is not on `PATH`, and its own profile keeps it apart from an open Edge window):
+
 ```
-node .agents/skills/verify-stipple/preview.mjs <scratch>
-msedge --headless=new --force-device-scale-factor=1 --window-size=1512,945 --screenshot=<scratch>/still-light.png file:///<scratch>/still-light.svg
+node .agents/skills/verify-stipple/preview.mjs $scratch
+$edge = "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe"
+Start-Process -Wait $edge -ArgumentList '--headless=new', '--force-device-scale-factor=1', '--window-size=1512,945', "--user-data-dir=`"$scratch\edge-profile`"", "--screenshot=`"$scratch\still-light.png`"", "`"$scratch\still-light.svg`""
 ```
 
 The tests and the preview do not paint the app. The frosted-glass layer, the prompt box and the moving shader are proven only by a person who looks at the desktop app after the release. Say so in every report until that is done.
