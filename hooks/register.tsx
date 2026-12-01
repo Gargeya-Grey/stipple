@@ -21,14 +21,14 @@ const { theme, problems } = makeColors({
         'text-muted': '#46544E',
       },
     },
-    // makeColors sets a role's lightness itself, so the darker accent and warning name their stops. The other
-    // roles and the git colors are darkened to hold their contrast on the darker surfaces.
+    // makeColors sets a role's lightness itself, so darker accents and tints name their stops: 50 and 100 are
+    // tinted backgrounds, which must still show on the darker surfaces. The git colors are darkened to match.
     roles: {
-      accent: { seed: '#0B6B4A', fillShade: 600, stops: { '100': '#B6DAC8', '250': '#6BA587', '600': '#08523A', '700': '#03422E' } },
-      danger: '#A63F29',
-      success: '#086B4A',
-      warning: { seed: '#835A0C', stops: { '200': '#E0AD36' } },
-      pro: '#4C5D93',
+      accent: { seed: '#0B6B4A', fillShade: 600, stops: { '50': '#CFE6DA', '100': '#B6DAC8', '250': '#6BA587', '600': '#08523A', '700': '#03422E' } },
+      danger: { seed: '#A63F29', stops: { '100': '#EBCFCB', '250': '#DB948A' } },
+      success: { seed: '#086B4A', stops: { '100': '#C1DBCE', '250': '#71BA99' } },
+      warning: { seed: '#835A0C', stops: { '100': '#E7D49E', '250': '#D59D0F', '200': '#E0AD36' } },
+      pro: { seed: '#4C5D93', stops: { '100': '#D1D5E4', '250': '#9EA6C8' } },
     },
     git: {
       added: '#086B4A',

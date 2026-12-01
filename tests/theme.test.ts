@@ -48,7 +48,7 @@ test('Desktop accepts the whole theme', async ($, on) => {
   expect(toasts).toEqual([])
 })
 
-test('no light surface is near white', async ($, on) => {
+test('no light surface color is near white', async ($, on) => {
   const light = inputs((await start($, on)).look, 'light')
 
   for (const name of SURFACES) {
@@ -73,6 +73,33 @@ test('light text and accent stand out from every light surface', async ($, on) =
     }
   }
   expect(ratio(light['role-accent-on']!, light['role-accent-fill']!) >= 4.5).toBe(true)
+})
+
+test('tinted backgrounds show against the main pane and the cards', async ($, on) => {
+  const light = inputs((await start($, on)).look, 'light')
+  // role-accent-50 is the faint highlight of a selected card; each 100 stop is a role's tinted background.
+  const floors: [string, number][] = [
+    ['role-accent-50', 1.1],
+    ['role-accent-100', 1.25],
+    ['role-danger-100', 1.25],
+    ['role-success-100', 1.25],
+    ['role-warning-100', 1.25],
+    ['role-pro-100', 1.25],
+  ]
+
+  for (const [tint, floor] of floors) {
+    for (const name of ['gray-0', 'gray-10']) {
+      expect({ tint, name, enough: ratio(light[tint]!, light[name]!) >= floor }).toEqual({ tint, name, enough: true })
+    }
+  }
+})
+
+// The app lays a fixed 50% white over a text field, and a theme cannot set that layer.
+test('a text field on a card stays short of white', async ($, on) => {
+  const light = inputs((await start($, on)).look, 'light')
+  const field = '#' + [1, 3, 5].map(i => Math.round((parseInt(light['gray-0']!.slice(i, i + 2), 16) + 255) / 2).toString(16).padStart(2, '0')).join('')
+
+  expect(luminance(field) < 0.97).toBe(true)
 })
 
 test('dark mode keeps its ground and text', async ($, on) => {
